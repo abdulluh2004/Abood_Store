@@ -81,7 +81,7 @@
                                         <span class="fw-semibold">{{ __('messages.Updated at') }} :</span>
                                         <span class="fw-bold">{{ $item->updated_at->diffForHumans() }}</span>
                                     </div>
-                                    <button type="submit" type="button" class="btn btn-outline-danger" style="width:150px"
+                                    <button type="submit" type="button" class="btn btn-outline-danger col-12" style=""
                                         data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="{{ $item->id }}">
                                         <i class="bi bi-trash"></i>{{ __('messages.Remove') }}
                                     </button>

@@ -27,12 +27,12 @@ class ProfileUpdateRequest extends FormRequest
                 Rule::unique(User::class)->ignore($this->user()->id)
             ],
             'image' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'phone_number' => ['required', 'string', 'max:20'],
-            'country' => ['required', 'string', 'max:255'],
-            'city' => ['required', 'string', 'max:255'],
-            'address1' => ['required', 'max:255'],
-            'address2' => ['required', 'max:255'],
-            'pincode' => ['required', 'max:255'],
+            'phone_number' => ['string', 'max:20'],
+            'country' => ['max:255'],
+            'city' => ['max:255'],
+            'address1' => ['max:255'],
+            'address2' => ['max:255'],
+            'pincode' => ['max:255'],
 
         ];
     }
