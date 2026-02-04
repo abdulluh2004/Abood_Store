@@ -3,9 +3,9 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
@@ -54,14 +54,29 @@ class User extends Authenticatable
         ];
     }
 
-    public function cart()
+    public function carts()
     {
         return $this->hasMany(Cart::class);
     }
 
-    public function wishlist()
+    public function wishlists()
     {
         return $this->hasMany(wishlist::class);
     }
-    
+
+    public function orders()
+    {
+        return $this->hasMany(Order::class);
+    }
+
+    public function order_items()
+    {
+        return $this->hasMany(Order_item::class);
+    }
+
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
+    }
+
 }

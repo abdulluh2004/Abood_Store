@@ -44,4 +44,9 @@ class Product extends Model
     {
         return $this->hasMany(wishlist::class);
     }
+
+    public function order_items()
+    {
+        return $this->hasMany(Order_item::class);
+    }
 }

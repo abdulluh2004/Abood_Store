@@ -73,6 +73,15 @@
                             </p>
                         </a>
                     </li>
+                    <li class="nav-item menu-open mt-2">
+                        <a href="{{ route('settings.index') }}"
+                            class="nav-link @if (request()->is('*/settings*')) active @endif">
+                            <i class="nav-icon fas fa-fw fa-cogs"></i>
+                            <p>
+                                {{ __('messages.Settings') }}
+                            </p>
+                        </a>
+                    </li>
                 @endauth
             </ul>
         </nav>
