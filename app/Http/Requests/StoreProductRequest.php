@@ -40,7 +40,6 @@ class StoreProductRequest extends FormRequest
             'meta_title_en' => ['required', 'string', 'min:3', 'max:50'],
             'meta_description_ar' => ['required', 'string', 'min:10', 'max:300'],
             'meta_description_en' => ['required', 'string', 'min:10', 'max:300'],
-            'meta_keywords' => ['required', 'string'],
             'category_id' => ['exists:App\Models\Category,id'],
         ];
     }

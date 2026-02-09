@@ -13,7 +13,6 @@ class Category extends Model
 
     protected $fillable = [
         'name',
-        'section',
         'slug',
         'description',
         'image',
@@ -21,7 +20,6 @@ class Category extends Model
         'is_popular',
         'meta_title',
         'meta_description',
-        'meta_keywords',
     ];
     public array $translatable = ['name', 'description', 'meta_title', 'meta_description'];
 

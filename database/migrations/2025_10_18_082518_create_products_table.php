@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->foreignId('category_id')
                 ->nullable()
-                ->constrained('categories')
+                ->constrained()
                 ->nullOnDelete();
             $table->string('name');
             $table->string('slug');
-            $table->mediumText('short_description');
             $table->text('description');
+            $table->mediumText('short_description');
             $table->string('price');
             $table->string('selling_price');
             $table->string('image');
@@ -29,7 +29,6 @@ return new class extends Migration
             $table->enum('is_showing' , [0,1])->default(0);
             $table->enum('is_popular' , [0,1])->default(0);
             $table->string('meta_title');
-            $table->string('meta_keywords');
             $table->text('meta_description');
             $table->timestamps();
         });

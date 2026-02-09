@@ -25,7 +25,6 @@ class Product extends Model
         'tax',
         'meta_title',
         'meta_description',
-        'meta_keywords',
     ];
 
     public array $translatable = ['name', 'short_description', 'description', 'meta_description' , 'meta_title'];

@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('section');
             $table->string('slug');
             $table->text('description');
             $table->string('image');
@@ -22,7 +21,6 @@ return new class extends Migration
             $table->enum('is_popular' , [0,1])->default(0);
             $table->text('meta_title');
             $table->text('meta_description');
-            $table->text('meta_keywords');
             $table->timestamps();
         });
     }

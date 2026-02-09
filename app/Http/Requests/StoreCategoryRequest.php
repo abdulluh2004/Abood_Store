@@ -24,7 +24,6 @@ class StoreCategoryRequest extends FormRequest
         return [
             'name_ar' => ['required', 'string', 'min:3', 'max:30'],
             'name_en' => ['required', 'string', 'min:3', 'max:30'],
-            'section' => ['required', 'string', 'min:3', 'max:30'],
             'slug' => ['required', 'string', 'min:2', 'max:50'],
             'description_ar' => ['required', 'min:10', 'max:300', 'string'],
             'description_en' => ['required', 'min:10', 'max:300', 'string'],
@@ -35,7 +34,6 @@ class StoreCategoryRequest extends FormRequest
             'meta_title_en' => ['required', 'string', 'min:3', 'max:30'],
             'meta_description_ar' => ['required', 'string', 'min:10', 'max:300'],
             'meta_description_en' => ['required', 'string', 'min:10', 'max:300'],
-            'meta_keywords' => ['required', 'string']
         ];
     }
 }

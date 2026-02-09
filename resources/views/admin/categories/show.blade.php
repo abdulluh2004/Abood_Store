@@ -42,7 +42,6 @@
                     {{ $category->getTranslation('meta_title', app()->getLocale()) }}</li>
                 <li><strong>{{ __('messages.Meta Description') }}:</strong>
                     {{ $category->getTranslation('meta_description', app()->getLocale()) }}</li>
-                <li><strong>{{ __('messages.Meta Keywords') }}:</strong> {{ $category->meta_keywords }}</li>
             </ul>
         </div>
 

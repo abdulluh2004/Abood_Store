@@ -62,7 +62,6 @@
                     {{ $product->getTranslation('meta_title', app()->getLocale()) }}</li>
                 <li><strong>{{ __('messages.Meta Description') }}:</strong>
                     {{ $product->getTranslation('meta_description', app()->getLocale()) }}</li>
-                <li><strong>{{ __('messages.Meta Keywords') }}:</strong> {{ $product->meta_keywords }}</li>
             </ul>
         </div>
     </div>

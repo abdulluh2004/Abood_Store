@@ -141,26 +141,6 @@
                     <div class="alert alert-danger mt-1">{{ $message }}</div>
                 @enderror
             </div>
-            {{-- meta_keywords --}}
-            <div class="col-md-6 mb-3">
-                <label for="meta_keywords" class="form-label">{{ __('messages.meta_keywords') }}</label>
-                <span class="text-danger">{{ __('messages.put comma between keywords') }}</span>
-                <input type="text" name="meta_keywords" id="meta_keywords"
-                    class="form-control @error('meta_keywords') is-invalid @enderror"
-                    placeholder="{{ __('messages.put comma between keywords') }}">
-                @error('meta_keywords')
-                    <div class="alert alert-danger mt-1">{{ $message }}</div>
-                @enderror
-            </div>
-            {{-- section --}}
-            <div class="col-md-6 mb-3">
-                <label for="section" class="form-label">{{ __('messages.section') }}</label>
-                <input type="text" name="section" id="section"
-                    class="form-control @error('section') is-invalid @enderror">
-                @error('section')
-                    <div class="alert alert-danger mt-1">{{ $message }}</div>
-                @enderror
-            </div>
             {{-- save --}}
             <div class="col-12">
                 <button type="submit" class="btn btn-primary mb-1">{{ __('messages.save') }}</button>

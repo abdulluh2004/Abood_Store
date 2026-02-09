@@ -42,7 +42,6 @@ class CategoriesController extends Controller
             }
             $category = new Category();
             $category->name = ['ar' => $request->name_ar, 'en' => $request->name_en];
-            $category->section = $request->section;
             $category->slug = $request->slug;
             $category->description = ['ar' => $request->description_ar, 'en' => $request->description_en];
             $category->image = $image_path;
@@ -50,7 +49,6 @@ class CategoriesController extends Controller
             $category->is_popular = $request->is_popular;
             $category->meta_title = ['ar' => $request->meta_title_ar, 'en' => $request->meta_title_en];
             $category->meta_description = ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en];
-            $category->meta_keywords = $request->meta_keywords;
             $category->save();
             return redirect()->back()->with('success', __('messages.category created successfully'));
         } catch (Exception $ex) {
@@ -92,14 +90,12 @@ class CategoriesController extends Controller
             }
             $category->update([
                 'name' => ['ar' => $request->name_ar, 'en' => $request->name_en],
-                'section' => $request->section,
                 'slug' => $request->slug,
                 'description' => ['ar' => $request->description_ar, 'en' => $request->description_en],
                 'is_showing' => $request->is_showing,
                 'is_popular' => $request->is_popular,
                 'meta_title' => ['ar' => $request->meta_title_ar, 'en' =>$request->meta_title_en],
                 'meta_description' => ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en],
-                'meta_keywords' => $request->meta_keywords,
                 'image' => $image_path,
             ]);
             return redirect()->back()->with('success', __('messages.category updated successfully'));

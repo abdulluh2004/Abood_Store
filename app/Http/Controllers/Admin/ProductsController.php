@@ -54,7 +54,6 @@ class ProductsController extends Controller
             $product->tax = $request->tax;
             $product->meta_title = ['ar' => $request->meta_title_ar , 'en' => $request->meta_title_en];
             $product->meta_description = ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en];
-            $product->meta_keywords = $request->meta_keywords;
             $product->image = $image_path;
             $product->category_id = $request->category_id;
             // dd($product);
@@ -111,7 +110,6 @@ class ProductsController extends Controller
                 'tax' => $request->tax,
                 'meta_title' => ['ar' => $request->meta_title_ar , 'en' => $request->meta_title_en],
                 'meta_description' => ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en],
-                'meta_keywords' => $request->meta_keywords,
                 'image' => $image_path,
                 'category_id' => $request->category_id,
             ]);
