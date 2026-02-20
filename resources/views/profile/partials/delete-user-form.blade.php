@@ -1,13 +1,5 @@
 @extends('website.index')
 
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success m-auto my-3 text-center" style="max-width: 400px;">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-@endsection
-
 @section('content')
     <div class="container my-5" style="min-height: 70vh;">
 

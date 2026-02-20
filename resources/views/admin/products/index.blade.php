@@ -1,15 +1,9 @@
 @extends('admin.index')
 @section('content_title')
-    <h1 class="alert alert-light" role="alert">{{ __('messages.Products') }}</h1>
+    <h1 class="alert alert-light" role="alert">
+        {{ __('messages.Products') }}</h1>
 @endsection
 @section('content')
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-@endsection
 <div class="card">
     <div class="card-header">
         <a href="{{ route('products.create') }}" class="btn btn-outline-primary">{{ __('messages.Create') }}</a>
@@ -20,8 +14,13 @@
                 <tr>
                     <th>{{ __('#') }}</th>
                     <th>{{ __('messages.name') }}</th>
+                    <th>{{ __('messages.price') }}</th>
+                    <th>{{ __('messages.qty') }}</th>
+                    <th>{{ __('messages.tax') }}</th>
                     <th>{{ __('messages.is_showing') }}</th>
                     <th>{{ __('messages.popular') }}</th>
+                    <th>{{ __('messages.Added at') }}</th>
+                    <th>{{ __('messages.Updated at') }}</th>
                     <th>{{ __('messages.actions') }}</th>
                 </tr>
             </thead>
@@ -30,8 +29,18 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $product->name }}</td>
+                        <td>
+                            <h5 class="fw-bold text-success mb-0">${{ $product->selling_price }}</h5>
+                            @if ($product->selling_price < $product->price)
+                                <small class="text-muted text-decoration-line-through">${{ $product->price }}</small>
+                            @endif
+                        </td>
+                        <td>{{ $product->qty }}</td>
+                        <td>{{ $product->tax }}</td>
                         <td>{{ $product->is_showing == 1 ? __('messages.Visible') : __('messages.Hidden') }}</td>
                         <td>{{ $product->is_popular == 1 ? __('messages.Popular') : __('messages.not popular') }}</td>
+                        <td>{{ $product->created_at->diffForHumans() }}</td>
+                        <td>{{ $product->updated_at->diffForHumans() }}</td>
                         <td class="">
                             <a href="{{ route('products.edit', $product->id) }}" class="btn btn-primary"><i
                                     class="fi fi-sr-pen-square mx-3"></i></a>
@@ -56,21 +65,22 @@
         <div class="modal-content">
 
             <div class="modal-header">
-                <h5 class="modal-title">{{__('messages.Delete confirmation')}}</h5>
+                <h5 class="modal-title">{{ __('messages.Delete confirmation') }}</h5>
                 {{-- <button type="button" class="btn-close" data-bs-dismiss="modal"></button> --}}
             </div>
 
             <div class="modal-body">
-                {{__('messages.Are you sure you want to delete?')}}
+                {{ __('messages.Are you sure you want to delete?') }}
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">{{__('messages.cancel')}}</button>
+                <button type="button" class="btn btn-secondary"
+                    data-bs-dismiss="modal">{{ __('messages.cancel') }}</button>
 
                 <form id="deleteForm" method="POST" action="">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="btn btn-danger">{{__('messages.delete')}}</button>
+                    <button type="submit" class="btn btn-danger">{{ __('messages.delete') }}</button>
                 </form>
             </div>
 

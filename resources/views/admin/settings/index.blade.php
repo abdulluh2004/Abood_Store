@@ -1,40 +1,37 @@
 @extends('admin.index')
-
+@section('content_title')
+    <h1 class="alert alert-light" role="alert">{{ __('messages.site settings') }}</h1>
+@endsection
 @section('content')
-    <h3 class="alert alert-light" role="alert">{{ __('Store settings') }}</h3>
-{{-- @section('messages') --}}
-    @if (session()->has('success'))
-        <div class="alert alert-success" style="width:300px">{{ session()->get('success') }}</div>
-    @endif
-{{-- @endsection --}}
-<div class="container">
-    <form action="{{ route('settings.update') }}" method="POST" enctype="multipart/form-data">
-        @csrf
-        @method('put')
+    <div class="container">
+        <form action="{{ route('settings.update') }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('put')
+            <div class="row">
+                <div class="col-md-9 mb-3">
+                    <label>{{ __('messages.site name') }}</label>
+                    <input type="text" name="site_name" value="{{ $settings['site_name'] ?? '' }}" class="form-control">
+                </div>
 
-        {{-- @dd($settings) --}}
-        <div class="col-md-9 mb-3">
-            <label>{{ __('messages.store name') }}</label>
-            <input type="text" name="site_name" value="{{ $settings['site_name'] ?? '' }}" class="form-control">
-        </div>
+                <div class="col-md-9 mb-3">
+                    <label>{{ __('messages.site logo') }}</label>
+                    <input type="file" name="site_logo" class="form-control">
+                </div>
 
-        <div class="col-md-9 mb-3">
-            <label>{{ __('messages.site description') }}</label>
-            <textarea name="site_description" class="form-control">
-            {{ $settings['site_description'] ?? '' }}
-        </textarea>
-        </div>
+                <div class="col-md-9 mb-3">
+                    <label>{{ __('messages.hero image') }}</label>
+                    <input type="file" name="hero_image" class="form-control">
+                </div>
 
-        <div class="col-md-9 mb-3">
-            <label>{{ __('messages.website logo') }}</label>
-            <input type="file" name="logo" class="form-control">
+                <div class="col-md-9 mb-3">
+                    <label>{{ __('messages.contact image') }}</label>
+                    <input type="file" name="contact_image" class="form-control">
+                </div>
 
-            @if (!empty($settings['logo']))
-                <img src="{{ asset('storage/' . $settings['logo']) }}" width="120" class="mt-2">
-            @endif
-        </div>
-
-        <button class="btn btn-primary">{{ __('messages.save') }}</button>
-    </form>
-</div>
+                <div class="col-12">
+                <button type="submit" class="btn btn-primary mb-1">{{ __('messages.save') }}</button>
+            </div>
+            </div>
+        </form>
+    </div>
 @endsection

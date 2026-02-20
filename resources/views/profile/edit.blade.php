@@ -1,11 +1,4 @@
 @extends('website.index')
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success m-auto my-2" style="width:300px" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-@endsection
 @section('content')
     <div class="container py-5">
         <div class="card shadow rounded-4 p-4" style="max-width: 850px; margin: auto;">
@@ -59,12 +52,9 @@
                             <div class="col-md-6 mb-4">
                                 <div data-mdb-input-init class="form-outline">
                                     <x-input-label for="email" :value="__('messages.email')" />
-                                    <input type="email" name="email" id="form3Example3"
-                                        class="form-control @error('email') is-invalid @enderror"
+                                    <input type="email" name="email" id="form3Example3" disabled
+                                        class="form-control"
                                         value="{{ Auth::user()->email }}" />
-                                    @error('email')
-                                        <div class="alert alert-danger mt-1">{{ $message }}</div>
-                                    @enderror
                                 </div>
                             </div>
                             {{-- phone_number --}}

@@ -16,15 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        // إنشاء 5 فئات
-        // $categories = Category::factory(5)->create();
 
-        // // لكل فئة، إنشاء 10 منتجات مرتبطة بها
-        // $categories->each(function($category) {
-        //     Product::factory(10)->create([
-        //         'category_id' => $category->id, // ربط كل منتج بالفئة
-        //     ]);
-        // });
         User::create([
             'first_name' => 'admin',
             'last_name' => 'admin',

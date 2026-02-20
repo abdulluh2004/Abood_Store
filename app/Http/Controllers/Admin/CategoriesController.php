@@ -16,7 +16,7 @@ class CategoriesController extends Controller
      */
     public function index()
     {
-        $categories =  Category::all();
+        $categories =  Category::get();
         return view('admin.categories.index', compact('categories'));
     }
 
@@ -33,9 +33,7 @@ class CategoriesController extends Controller
      */
     public function store(StoreCategoryRequest $request)
     {
-            // dd($request);
         try {
-            // dd($request);
             $request->validated();
             if ($request->hasFile('image')) {
                 $image_path = $request->file('image')->store('categories', 'public');
@@ -50,10 +48,11 @@ class CategoriesController extends Controller
             $category->meta_title = ['ar' => $request->meta_title_ar, 'en' => $request->meta_title_en];
             $category->meta_description = ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en];
             $category->save();
-            return redirect()->back()->with('success', __('messages.category created successfully'));
+            flash()->success(__('messages.category created successfully'));
+            return redirect()->back();
         } catch (Exception $ex) {
-            // dd($request);
-            return redirect()->back()->with('error', $ex->getMessage());
+            flash()->error($ex->getMessage());
+            return redirect()->back();
         }
     }
 
@@ -83,24 +82,26 @@ class CategoriesController extends Controller
         $category = Category::findOrFail($id);
         try {
             $request->validated();
-            $image_path = $category->image;
-            if ($request->hasFile('image')) {
-                Storage::delete($image_path);
-                $image_path = $request->file('image')->store('categories', 'public');
+            $old_path = $category->image;
+            if ($old_path && Storage::disk('public')->exists($old_path)) {
+                Storage::disk('public')->delete($old_path);
             }
+            $image_path = $request->file('image')->store('categories', 'public');
             $category->update([
                 'name' => ['ar' => $request->name_ar, 'en' => $request->name_en],
                 'slug' => $request->slug,
                 'description' => ['ar' => $request->description_ar, 'en' => $request->description_en],
                 'is_showing' => $request->is_showing,
                 'is_popular' => $request->is_popular,
-                'meta_title' => ['ar' => $request->meta_title_ar, 'en' =>$request->meta_title_en],
+                'meta_title' => ['ar' => $request->meta_title_ar, 'en' => $request->meta_title_en],
                 'meta_description' => ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en],
                 'image' => $image_path,
             ]);
-            return redirect()->back()->with('success', __('messages.category updated successfully'));
+            flash()->success(__('messages.category updated successfully'));
+            return redirect()->back();
         } catch (Exception $ex) {
-            return redirect()->back()->with('error', $ex->getMessage());
+            flash()->error($ex->getMessage());
+            return redirect()->back();
         }
     }
 
@@ -109,8 +110,9 @@ class CategoriesController extends Controller
      */
     public function destroy(string $id)
     {
-        $category = Category::destroy($id);
+        Category::destroy($id);
         // Storage::delete($category->image);
-        return redirect()->back()->with('success', __('messages.category deleted successfully'));
+        flash()->success(__('messages.category deleted successfully'));
+        return redirect()->back();
     }
 }

@@ -22,8 +22,8 @@ class UpdateCategoryRequest extends FormRequest
     public function rules(): array
     {
         return [
-        'name_ar' => ['required' , 'string' , 'min:3' , 'max:30'],
-        'name_en' => ['required' , 'string' , 'min:3' , 'max:30'],
+        'name_ar' => ['required' , 'string' , 'min:3' , 'max:50'],
+        'name_en' => ['required' , 'string' , 'min:3' , 'max:50'],
         'slug' => ['required' , 'string' , 'min:2' , 'max:50'],
         'description_ar' => ['required' , 'min:10' , 'max:300' , 'string'],
         'description_en' => ['required' , 'min:10' , 'max:300' , 'string'],

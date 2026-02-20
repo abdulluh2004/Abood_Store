@@ -9,7 +9,7 @@
     <!-- Navigation-->
     @include('website.layout.nav')
     <!-- main_header-->
-    @yield('main_header')
+    @include('website.layout.main_header')
     <!-- Sections-->
     @yield('messages')
     <main class="flex-fill">

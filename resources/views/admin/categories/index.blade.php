@@ -3,13 +3,6 @@
     <h1 class="alert alert-light" role="alert">{{ __('messages.Categories') }}</h1>
 @endsection
 @section('content')
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-@endsection
 <div class="card">
     <div class="card-header">
         <a href="{{ route('categories.create') }}" class="btn btn-outline-primary">{{ __('messages.Create') }}</a>
@@ -20,8 +13,11 @@
                 <tr>
                     <th>{{ __('#') }}</th>
                     <th>{{ __('messages.name') }}</th>
+                    <th>{{ __('messages.slug') }}</th>
                     <th>{{ __('messages.is_showing') }}</th>
                     <th>{{ __('messages.popular') }}</th>
+                    <th>{{ __('messages.Added at') }}</th>
+                    <th>{{ __('messages.Updated at') }}</th>
                     <th>{{ __('messages.actions') }}</th>
                 </tr>
             </thead>
@@ -30,8 +26,11 @@
                     <tr>
                         <td>{{ $loop->iteration }}</td>
                         <td>{{ $category->name }}</td>
+                        <td>{{ $category->slug }}</td>
                         <td>{{ $category->is_showing == 1 ? 'visible' : 'hidden' }}</td>
                         <td>{{ $category->is_popular == 1 ? 'popular' : 'not popular' }}</td>
+                        <td>{{ $category->created_at->diffForHumans() }}</td>
+                        <td>{{ $category->updated_at->diffForHumans() }}</td>
                         <td class="">
                             <a href="{{ route('categories.edit', $category->id) }}" class="btn btn-primary"><i
                                     class="fi fi-sr-pen-square mx-3"></i></a>

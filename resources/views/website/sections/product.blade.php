@@ -1,4 +1,7 @@
 @extends('website.index')
+@section('image')
+{{ asset('storage/' . setting('hero_image')) }}
+@endsection
 @section('content_main_header')
     @if (isset($product->category))
         <h1 class="display-4 fw-bolder">{{ $product->category->getTranslation('name', app()->getLocale()) }}</h1>
@@ -6,9 +9,6 @@
     <p class="lead fw-normal text-white mb-0 fs-3">
         {{ $product->getTranslation('name', app()->getLocale()) }}
     </p>
-@endsection
-@section('main_header')
-    @include('website.layout.main_header')
 @endsection
 @section('content')
     <div class="container py-5">
@@ -42,16 +42,6 @@
                     <strong>{{ __('messages.Available Quantity') }}:</strong>
                     {{ $product->qty > 0 ? $product->qty : __('messages.Out of Stock') }}
                 </p>
-
-                @if (session()->has('error'))
-                    <div class="alert alert-danger col-md-7 mb-4" role="alert">
-                        {{ session()->get('error') }}
-                    </div>
-                @elseif (session()->has('success'))
-                    <div class="alert alert-success col-md-7 mb-4" role="alert">
-                        {{ session()->get('success') }}
-                    </div>
-                @endif
                 @auth
                     <div class="mb-4 d-flex flex-wrap align-items-center gap-2">
                         @if ($product->qty > 0)
@@ -104,7 +94,6 @@
                     {{ $product->getTranslation('meta_title', app()->getLocale()) }}</li>
                 <li><strong>{{ __('messages.Meta Description') }}:</strong>
                     {{ $product->getTranslation('meta_description', app()->getLocale()) }}</li>
-                <li><strong>{{ __('messages.Meta Keywords') }}:</strong> {{ $product->meta_keywords }}</li>
             </ul>
         </div>
 

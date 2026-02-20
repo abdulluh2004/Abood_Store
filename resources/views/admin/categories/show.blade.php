@@ -26,11 +26,6 @@
                     @if ($category->is_popular)
                         <span class="badge bg-warning text-dark">🔥 {{ __('messages.Popular') }}</span>
                     @endif
-                    @if ($category->is_showing)
-                        <span class="badge bg-success">{{ __('messages.Visible') }}</span>
-                    @else
-                        <span class="badge bg-secondary">{{ __('messages.Hidden') }}</span>
-                    @endif
                 </div>
             </div>
         </div>
@@ -53,14 +48,19 @@
                         <div class="col-md-3 mb-4">
                             <div class="card h-100">
                                 <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top"
-                                    alt="{{ $product->getTranslation('name', app()->getLocale()) }}">
-                                <div class="card-body">
+                                    style="height:250px " alt="{{ $product->getTranslation('name', app()->getLocale()) }}">
+                                <div class="card-body d-flex flex-column">
+
                                     <h6 class="card-title mb-2">
                                         {{ $product->getTranslation('name', app()->getLocale()) }}
                                     </h6>
-                                    <p class="text-success fw-bold mb-1">${{ $product->selling_price }}</p>
-                                    <a href="{{ route('products.show', $product->id) }}"
-                                        class="btn btn-sm btn-outline-primary">
+
+                                    <div class="text-success fw-bold mb-2">
+                                        ${{ $product->selling_price }}
+                                    </div>
+
+                                    <a href="{{ route('getProductsBySlug', [$category->slug, $product->slug]) }}"
+                                        class="btn btn-sm btn-outline-primary mt-auto w-100">
                                         {{ __('messages.View Product') }}
                                     </a>
                                 </div>

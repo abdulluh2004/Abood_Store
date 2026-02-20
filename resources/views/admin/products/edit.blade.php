@@ -4,17 +4,6 @@
 @endsection
 @section('content')
 @section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-    @if (session()->has('error'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('error') }}
-        </div>
-    @endif
-@endsection
 <div class="container">
     <form action="{{ route('products.update' , $product->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
@@ -215,7 +204,7 @@
                 <label for="category_id" class="form-label">{{ __('messages.category_id') }}</label>
                 <select name="category_id" class="form-control" id="category_id">
                     @foreach ($categories as $category)
-                        <option value="{{ $product->category->id }}">{{ $product->category->getTranslation('name', 'ar') }} ,
+                        <option value="{{ $category->id }}" @if($category->id == $product->category->id) selected @endif>{{ $category->getTranslation('name', 'ar') }} ,
                             {{ $category->getTranslation('name', 'en') }}</option>
                     @endforeach
                 </select>

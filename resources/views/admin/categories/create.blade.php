@@ -5,18 +5,6 @@
 
 @section('content')
 
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-    @if (session()->has('error'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('error') }}
-        </div>
-    @endif
-@endsection
 <div class="container">
     <form action="{{ route('categories.store') }}" method="POST" enctype="multipart/form-data">
         @csrf

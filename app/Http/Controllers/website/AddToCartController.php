@@ -2,71 +2,84 @@
 
 namespace App\Http\Controllers\website;
 
-use App\Models\Product;
-use App\Http\Controllers\Controller;
 use App\Models\Cart;
+use App\Models\Product;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-
-use function Laravel\Prompts\select;
 
 class AddToCartController extends Controller
 {
     public function index()
     {
-        $user_id = Auth::id();
-        $cart_items = Cart::where('user_id', $user_id)->with('Product')->get();
+        $cart_items = Cart::where('user_id', Auth::id())
+            ->with('product:name,image,short_description,selling_price,qty,id,created_at,updated_at')
+            ->get();
         return view('website.cart.inadex', compact('cart_items'));
     }
 
     public function AddToCart(Request $request, string $id)
     {
+        $request->validate([
+            'qty' => 'required|integer|min:1'
+        ]);
         $product = Product::findOrFail($id);
-        $user_id = Auth::user()->id;
+        $cart = Cart::where('user_id', Auth::id())
+            ->where('product_id', $product->id)
+            ->first();
 
-        if (Cart::where('product_id', $product->id)->where('user_id', $user_id)->exists()) {
-
-            $cart = Cart::where('user_id', $user_id)->where('product_id', $product->id)->first();
-            if ($request->qty >= 1 && ($cart->qty + $request->qty) <= $product->qty) {
+        if ($cart) {
+            if (($cart->qty + $request->qty) <= $product->qty) {
                 $newQty = $cart->qty + $request->qty;
                 $cart->update(['qty' => $newQty]);
-                return redirect()->back()->with('success', __('messages.Quantity updated successfully'));
+                flash()->success(__('messages.Quantity updated successfully'));
+                return redirect()->back();
             } else {
-                return redirect()->back()->with('error', __('messages.The required quantity is not available'));
+                flash()->error(__('messages.The required quantity is not available'));
+                return redirect()->back();
             }
         } else {
             if ($request->qty <= $product->qty) {
                 Cart::create([
                     'product_id' => $product->id,
-                    'user_id' => $user_id,
+                    'user_id' => Auth::id(),
                     'qty' => $request->qty
                 ]);
-                return redirect()->back()->with('success', $product->name . ' ' . __('messages.added to cart successfully'));
+                flash()->success($product->name . ' ' . __('messages.added to cart successfully'));
+                return redirect()->back();
             } else {
-                return redirect()->back()->with('error', __('messages.The required quantity is not available'));
+                flash()->error(__('messages.The required quantity is not available'));
+                return redirect()->back();
             }
         }
     }
 
-    public function UpdateQty(Request $request, $id, $product_id)
+    public function UpdateQty(Request $request, $id)
     {
-        $product = Product::findOrFail($product_id);
-        $cart = Cart::where('id', $id)->select('qty', 'id')->first();
-        // dd($cart);
-        if ($request->qty >= 1 && ($cart->qty + $request->qty) <= $product->qty) {
+        $request->validate([
+            'qty' => 'required|integer|min:1'
+        ]);
+        $cart = Cart::where('id', $id)
+            ->where('user_id', Auth::id())
+            ->select('qty', 'id' , 'product_id')
+            ->firstOrFail();
+        $product = Product::findOrFail($cart->product_id);
+        if ($request->qty <= $product->qty) {
             $cart->update([
                 'qty' => $request->qty,
             ]);
-            return redirect()->back()->with('success', __('messages.Qty updated successfully'));
+            flash()->success(__('messages.Qty updated successfully'));
+            return redirect()->back();
         } else {
-            return redirect()->back()->with('error', __('messages.The required quantity is not available'));
+            flash()->error(__('messages.The required quantity is not available'));
+            return redirect()->back();
         }
-        // dd($request);
     }
 
     public function destroy($id)
     {
         Cart::destroy($id);
-        return redirect()->back()->with('success', __('messages.product deleted successfully'));
+        flash()->success(__('messages.product deleted successfully'));
+        return redirect()->back();
     }
 }

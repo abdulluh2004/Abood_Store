@@ -1,11 +1,4 @@
 @extends('website.index')
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success m-auto my-3 w-3" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-@endsection
 @section('content')
     <div class="" style="height: 630px">
         <div class="col-4 m-auto my-5" style="border: 1px solid rgb(205, 192, 192); padding:10px;">

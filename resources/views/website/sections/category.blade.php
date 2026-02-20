@@ -1,12 +1,12 @@
 @extends('website.index')
+@section('image')
+{{ asset('storage/' . setting('hero_image')) }}
+@endsection
 @section('content_main_header')
     <h1 class="display-4 fw-bolder">{{ $category->getTranslation('name', app()->getLocale()) }}</h1>
     <p class="lead fw-normal text-white mb-0 fs-3">
         {{ $category->getTranslation('description', app()->getLocale()) }}
     </p>
-@endsection
-@section('main_header')
-    @include('website.layout.main_header')
 @endsection
 @section('content')
     <div class="container py-5">
@@ -23,7 +23,6 @@
                     <strong>{{ __('messages.slug') }}:</strong> {{ $category->slug }}
                 </p>
                 <p class="text-muted mb-2">
-                    <strong>{{ __('messages.slug') }}:</strong> {{ $category->section }}
                 </p>
 
                 <p class="text-secondary small mb-4">
@@ -34,11 +33,6 @@
                     @if ($category->is_popular)
                         <span class="badge bg-warning text-dark">🔥 {{ __('messages.Popular') }}</span>
                     @endif
-                    {{-- @if ($category->is_showing)
-                        <span class="badge bg-success">{{ __('messages.Visible') }}</span>
-                    @else
-                        <span class="badge bg-secondary">{{ __('messages.Hidden') }}</span>
-                    @endif --}}
                 </div>
             </div>
         </div>
@@ -50,7 +44,6 @@
                     {{ $category->getTranslation('meta_title', app()->getLocale()) }}</li>
                 <li><strong>{{ __('messages.Meta Description') }}:</strong>
                     {{ $category->getTranslation('meta_description', app()->getLocale()) }}</li>
-                <li><strong>{{ __('messages.Meta Keywords') }}:</strong> {{ $category->meta_keywords }}</li>
             </ul>
         </div>
 
@@ -61,7 +54,7 @@
                     @foreach ($category->products as $product)
                         <div class="col-md-3 mb-4">
                             <div class="card h-100">
-                                <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top"
+                                <img src="{{ asset('storage/' . $product->image) }}" class="card-img-top" style="height:250px "
                                     alt="{{ $product->getTranslation('name', app()->getLocale()) }}">
                                 <div class="card-body">
                                     <h6 class="card-title mb-2">

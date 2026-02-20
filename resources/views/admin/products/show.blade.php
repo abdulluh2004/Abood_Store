@@ -15,7 +15,7 @@
 
                 <p class="text-muted">
                     {{ __('messages.category') }}:
-                    <span class="text-primary">{{ $product->category->name ?? '-' }}</span>
+                    <a href="{{route('categories.show' , $product->category->id)}}" class="text-primary">{{ $product->category->name ?? '-' }}</a>
                 </p>
 
                 <p class="text-secondary small">
@@ -36,7 +36,7 @@
                 </p>
 
                 <div class="mt-4">
-                    <h5 class="fw-bold">{{ __('messages.Description') }}</h5>
+                    <h4 class="fw-bold">{{ __('messages.Description') }}</h4>
                     <p>{!! $product->getTranslation('description', app()->getLocale()) !!}</p>
                 </div>
 

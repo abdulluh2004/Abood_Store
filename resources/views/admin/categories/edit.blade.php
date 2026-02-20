@@ -3,13 +3,6 @@
     <h1 class="alert alert-light" role="alert">{{ __('messages.Edit category') }}</h1>
 @endsection
 @section('content')
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-@endsection
 <div class="container">
     <form action="{{ route('categories.update' , $category->id) }}" method="POST" enctype="multipart/form-data">
         @csrf

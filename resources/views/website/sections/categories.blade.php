@@ -1,9 +1,9 @@
 @extends('website.index')
+@section('image')
+{{ asset('storage/' . setting('hero_image')) }}
+@endsection
 @section('content_main_header')
     <h1 class="display-4 fw-bolder">{{ __('messages.Categories') }}</h1>
-@endsection
-@section('main_header')
-    @include('website.layout.main_header')
 @endsection
 @section('content')
     <section class="py-5">
@@ -20,8 +20,8 @@
                             </div>
 
                             <div class="card-body p-4 text-center">
-                                <h5 class="fw-bolder">{{ $category->meta_title }}</h5>
-                                <p class="text-muted mb-0">{{ $category->meta_description }}</p>
+                                <h5 class="fw-bolder">{{ $category->name }}</h5>
+                                <p class="text-muted mb-0">{{ $category->products_count . ' ' . __('messages.product')}}</p>
                             </div>
 
                             <div class="card-footer p-4 pt-0 border-top-0 bg-transparent text-center">
@@ -38,7 +38,6 @@
                     </div>
                 @endforelse
             </div>
-            {{ $categories->withQueryString()->links() }}
         </div>
     </section>
 @endsection

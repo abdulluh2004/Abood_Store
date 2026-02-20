@@ -22,9 +22,9 @@ class StoreProductRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name_ar' => ['required', 'string', 'min:3', 'max:30'],
-            'name_en' => ['required', 'string', 'min:3', 'max:30'],
-            'slug' => ['required', 'string', 'min:2', 'max:50'],
+            'name_ar' => ['required', 'string', 'min:3', 'max:50'],
+            'name_en' => ['required', 'string', 'min:3', 'max:50'],
+            'slug' => ['required', 'unique' , 'string', 'min:2', 'max:50'],
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'short_description_ar' => ['required', 'min:10', 'max:150', 'string'],
             'short_description_en' => ['required', 'min:10', 'max:150', 'string'],

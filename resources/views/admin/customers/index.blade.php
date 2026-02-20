@@ -3,13 +3,6 @@
     <h1 class="alert alert-light" role="alert">{{ __('messages.All Customers') }} : {{$customers->count()}}</h1>
 @endsection
 @section('content')
-@section('messages')
-    @if (session()->has('success'))
-        <div class="alert alert-success" style="width:300px" role="alert">
-            {{ session()->get('success') }}
-        </div>
-    @endif
-@endsection
 <div class="card">
     <div class="card-body">
         <table id="example1" class="table table-bordered table-striped">

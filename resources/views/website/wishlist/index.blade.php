@@ -1,24 +1,12 @@
 @extends('website.index')
+@section('image')
+{{ asset('storage/' . setting('hero_image')) }}
+@endsection
 @section('content_main_header')
     <h1 class="display-4 fw-bolder">❤{{ __('messages.Your wishlist') }}</h1>
 @endsection
-@section('main_header')
-    @include('website.layout.main_header')
-@endsection
 @section('content')
     <div class="container py-5">
-        @if (session()->has('success'))
-            <div class="alert alert-success col-md-5 mb-4 m-auto" role="alert">
-                {{ session()->get('success') }}
-            </div>
-        @endif
-        @if (session()->has('error'))
-            <div class="alert alert-success col-md-5 mb-4 m-auto" role="alert">
-                {{ session()->get('error') }}
-            </div>
-        @endif
-
-
         @if ($wishlist_items->isEmpty())
             <div id="" class="text-center ">
                 <h1>❤❤❤❤</h1>
@@ -45,7 +33,7 @@
                                     </div>
                                     <div class="d-flex justify-content-between align-items-center mb-3">
                                         <span class="fw-semibold">{{ __('messages.Added at') }} :</span>
-                                        <span class="fw-bold">{{ $item->created_at->diffForHumans() }}</span>
+                                        <span class="fw-bold">{{ $item->product->created_at->diffForHumans() }}</span>
                                     </div>
                                     <div class="d-flex justify-content-between">
                                         <button type="submit" type="button" class="btn btn-outline-danger" style="width:150px"

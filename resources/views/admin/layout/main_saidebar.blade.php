@@ -1,7 +1,7 @@
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
     <a href="{{ route('website.index') }}" class="brand-link">
-        <span class="brand-text font-weight-light">🛒{{ config('app.name') }}</span>
+        <span class="brand-text font-weight-light">🛒{{ setting('site_name') }}</span>
     </a>
 
     <div class="sidebar">
@@ -61,6 +61,24 @@
                             <i class="nav-icon fas fa-fw fa-heart"></i>
                             <p>
                                 {{ __('messages.Products') }}
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item menu-open mt-2">
+                        <a href="#"
+                            class="nav-link">
+                            <i class="nav-icon fas fa-fw fa-shopping-cart"></i>
+                            <p>
+                                {{ __('messages.Orders') }}
+                            </p>
+                        </a>
+                    </li>
+                    <li class="nav-item menu-open mt-2">
+                        <a href="#"
+                            class="nav-link">
+                            <i class="nav-icon fas fa-fw fa-wallet"></i>
+                            <p>
+                                {{ __('messages.Payments') }}
                             </p>
                         </a>
                     </li>

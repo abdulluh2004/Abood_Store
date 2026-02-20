@@ -39,11 +39,13 @@ class ProfileController extends Controller
         }
         if (!$request->hasFile('image')) {
             $user->image = '';
+            // $user->image = Auth::user()->image;
         }
 
         $request->user()->save();
 
-        return Redirect::route('profile.edit')->with('success', __('messages.profile-updated'));
+        flash()->success(__('messages.profile-updated'));
+        return redirect()->back();
 
         if ($previous && $previous != $user->image) {
             if (Storage::disk('public')->exists($previous)) {

@@ -18,16 +18,8 @@ class ProfileUpdateRequest extends FormRequest
         return [
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'string',
-                'lowercase',
-                'email',
-                'max:255',
-                Rule::unique(User::class)->ignore($this->user()->id)
-            ],
             'image' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
-            'phone_number' => ['string', 'max:20'],
+            'phone_number' => ['max:20'],
             'country' => ['max:255'],
             'city' => ['max:255'],
             'address1' => ['max:255'],

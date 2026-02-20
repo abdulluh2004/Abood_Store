@@ -17,7 +17,7 @@ class ProductsController extends Controller
      */
     public function index()
     {
-        $products = Product::select('id', 'category_id', 'name', 'image', 'is_showing', 'is_popular')->get();
+        $products = Product::get();
         return view('admin.products.index', compact('products'));
     }
 
@@ -35,7 +35,6 @@ class ProductsController extends Controller
      */
     public function store(StoreProductRequest $request)
     {
-        // dd($request);
         try {
             $request->validated();
             if ($request->hasFile('image')) {
@@ -52,15 +51,16 @@ class ProductsController extends Controller
             $product->selling_price = $request->selling_price;
             $product->qty = $request->qty;
             $product->tax = $request->tax;
-            $product->meta_title = ['ar' => $request->meta_title_ar , 'en' => $request->meta_title_en];
+            $product->meta_title = ['ar' => $request->meta_title_ar, 'en' => $request->meta_title_en];
             $product->meta_description = ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en];
             $product->image = $image_path;
             $product->category_id = $request->category_id;
-            // dd($product);
             $product->save();
-            return redirect()->back()->with('success', __('messages.product created successfully'));
+            flash()->success(__('messages.product created successfully'));
+            return redirect()->back();
         } catch (Exception $ex) {
-            return redirect()->back()->with('error', $ex->getMessage());
+            flash()->error($ex->getMessage());
+            return redirect()->back();
         }
     }
 
@@ -70,7 +70,7 @@ class ProductsController extends Controller
     public function show(string $id)
     {
         $product = Product::findOrFail($id);
-        return view('admin.products.show' , compact('product'));
+        return view('admin.products.show', compact('product'));
     }
 
     /**
@@ -91,12 +91,12 @@ class ProductsController extends Controller
         $product = Product::findOrFail($id);
         try {
             $request->validated();
-            $image_path = $product->image;
-            if ($request->hasFile('image')) {
-                Storage::delete($product->image);
-                $image_path = $request->file('image')->store('products', 'public');
+            $old_path = $product->image;
+            if ($old_path && Storage::disk('public')->exists($old_path)) {
+                Storage::disk('public')->delete($old_path);
             }
-            // dd($request);
+            $image_path = $request->file('image')->store('products', 'public');
+
             $product->update([
                 'name' => ['ar' => $request->name_ar, 'en' => $request->name_en],
                 'slug' => $request->slug,
@@ -108,14 +108,16 @@ class ProductsController extends Controller
                 'selling_price' => $request->selling_price,
                 'qty' => $request->qty,
                 'tax' => $request->tax,
-                'meta_title' => ['ar' => $request->meta_title_ar , 'en' => $request->meta_title_en],
+                'meta_title' => ['ar' => $request->meta_title_ar, 'en' => $request->meta_title_en],
                 'meta_description' => ['ar' => $request->meta_description_ar, 'en' => $request->meta_description_en],
                 'image' => $image_path,
                 'category_id' => $request->category_id,
             ]);
-            return redirect()->back()->with('success', __('messages.product updated successfully'));
+            flash()->success(__('messages.product updated successfully'));
+            return redirect()->back();
         } catch (Exception $ex) {
-            return redirect()->back()->with('error', $ex->getMessage());
+            flash()->error($ex->getMessage());
+            return redirect()->back();
         }
     }
 
@@ -125,6 +127,7 @@ class ProductsController extends Controller
     public function destroy(string $id)
     {
         Product::destroy($id);
-        return redirect()->back()->with('success', 'product deleted successfully');
+        flash()->success('product deleted successfully');
+        return redirect()->back();
     }
 }

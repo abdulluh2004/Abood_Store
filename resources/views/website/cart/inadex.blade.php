@@ -1,9 +1,9 @@
 @extends('website.index')
+@section('image')
+{{ asset('storage/' . setting('hero_image')) }}
+@endsection
 @section('content_main_header')
     <h1 class="display-4 fw-bolder">{{ __('messages.Your purchases') }}</h1>
-@endsection
-@section('main_header')
-    @include('website.layout.main_header')
 @endsection
 @section('content')
     <div class="container py-5">
@@ -11,18 +11,6 @@
         <h2 class="mb-5 text-center fw-bold">
             🛒 {{ __('messages.Your Shopping Cart') }}
         </h2>
-
-        @if (session()->has('success'))
-            <div class="alert alert-success col-md-5 mb-4 m-auto" role="alert">
-                {{ session()->get('success') }}
-            </div>
-        @endif
-        @if (session()->has('error'))
-            <div class="alert alert-danger col-md-5 mb-4 m-auto" role="alert">
-                {{ session()->get('error') }}
-            </div>
-        @endif
-
         @if ($cart_items->isEmpty())
             <div id="" class="text-center ">
                 <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" alt="Empty Cart" width="150"
@@ -49,14 +37,19 @@
                                 <div class="mt-3">
                                     <div class="d-flex justify-content-between align-items-center mb-2">
                                         <span class="fw-semibold">{{ __('messages.price') }}:</span>
-                                        <span class="text-success fw-bold">{{ $item->product->price }}$</span>
+                                        <span class="text-success fw-bold">{{ $item->product->selling_price }}$</span>
+                                    </div>
+
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="fw-semibold">{{ __('messages.Total') }}:</span>
+                                        <span
+                                            class="text-success fw-bold">{{ $totale_item_price = $item->qty * $item->product->selling_price }}$</span>
                                     </div>
 
                                     <div class="d-flex align-items-center justify-content-between mb-2">
-                                        <span class="fw-semibold">{{ __('messages.Quantity') }} :
-                                            {{ $item->qty }}</span>
+                                        <span class="fw-semibold">{{ __('messages.Quantity') }} </span>
                                         <div class="input-group input-group-sm" style="max-width: 100px;">
-                                            <form action="{{ route('cart.UpdateQty', [$item->id, $item->product->id]) }}"
+                                            <form action="{{ route('cart.UpdateQty', $item->id) }}"
                                                 method="POST" class="input-group input-group-sm">
                                                 @csrf
                                                 @method('put')
@@ -68,11 +61,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="d-flex justify-content-between align-items-center mb-3">
-                                        <span class="fw-semibold">{{ __('messages.Total') }}:</span>
-                                        <span
-                                            class="text-success fw-bold">{{ $totale_item_price = $item->qty * $item->product->price }}</span>
-                                    </div>
+
                                     <div class="d-flex justify-content-between align-items-center mb-3">
                                         <span class="fw-semibold">{{ __('messages.Added at') }} :</span>
                                         <span class="fw-bold">{{ $item->created_at->diffForHumans() }}</span>
@@ -81,8 +70,9 @@
                                         <span class="fw-semibold">{{ __('messages.Updated at') }} :</span>
                                         <span class="fw-bold">{{ $item->updated_at->diffForHumans() }}</span>
                                     </div>
-                                    <button type="submit" type="button" class="btn btn-outline-danger col-12" style=""
-                                        data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="{{ $item->id }}">
+                                    <button type="submit" type="button" class="btn btn-outline-danger col-12"
+                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
+                                        data-id="{{ $item->id }}">
                                         <i class="bi bi-trash"></i>{{ __('messages.Remove') }}
                                     </button>
                                 </div>
@@ -148,5 +138,11 @@
                 form.action = "/product/cart/" + id;
             });
         });
+        setTimeout(function() {
+            let alert = bootstrap.Alert.getOrCreateInstance(
+                document.getElementById('success-alert')
+            );
+            alert.close();
+        }, 2000);
     </script>
 @endsection

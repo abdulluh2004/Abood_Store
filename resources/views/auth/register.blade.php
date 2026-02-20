@@ -1,4 +1,7 @@
 @extends('website.index')
+@section('image')
+{{ asset('storage/' . setting('hero_image')) }}
+@endsection
 @section('content')
     <!-- Section: Design Block -->
     <section class="">
