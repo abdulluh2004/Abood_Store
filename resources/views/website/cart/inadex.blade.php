@@ -1,6 +1,6 @@
 @extends('website.index')
 @section('image')
-{{ asset('storage/' . setting('hero_image')) }}
+    {{ asset('storage/' . setting('hero_image')) }}
 @endsection
 @section('content_main_header')
     <h1 class="display-4 fw-bolder">{{ __('messages.Your purchases') }}</h1>
@@ -31,7 +31,6 @@
                             <div class="card-body d-flex flex-column justify-content-between">
                                 <div>
                                     <h5 class="card-title fw-bold">{{ $item->product->name }}</h5>
-                                    <p class="card-text text-muted small">{{ $item->product->short_description }}</p>
                                 </div>
 
                                 <div class="mt-3">
@@ -49,8 +48,8 @@
                                     <div class="d-flex align-items-center justify-content-between mb-2">
                                         <span class="fw-semibold">{{ __('messages.Quantity') }} </span>
                                         <div class="input-group input-group-sm" style="max-width: 100px;">
-                                            <form action="{{ route('cart.UpdateQty', $item->id) }}"
-                                                method="POST" class="input-group input-group-sm">
+                                            <form action="{{ route('cart.UpdateQty', $item->id) }}" method="POST"
+                                                class="input-group input-group-sm">
                                                 @csrf
                                                 @method('put')
                                                 <input type="number" class="form-control text-center" name="qty"
@@ -71,8 +70,7 @@
                                         <span class="fw-bold">{{ $item->updated_at->diffForHumans() }}</span>
                                     </div>
                                     <button type="submit" type="button" class="btn btn-outline-danger col-12"
-                                        data-bs-toggle="modal" data-bs-target="#deleteModal"
-                                        data-id="{{ $item->id }}">
+                                        data-bs-toggle="modal" data-bs-target="#deleteModal" data-id="{{ $item->id }}">
                                         <i class="bi bi-trash"></i>{{ __('messages.Remove') }}
                                     </button>
                                 </div>
@@ -91,9 +89,10 @@
                 <h4 class="fw-bold mb-3">
                     {{ __('messages.Grand Total') }}: <span class="text-success">${{ $total_price }}</span>
                 </h4>
-                <a href="" class="btn btn-primary btn-lg">
-                    {{ __('messages.Proceed to Checkout') }} →
-                </a>
+                <form method="POST" action="{{ route('checkout') }}">
+                    @csrf
+                    <button class="btn btn-outline-dark" type="submit">{{ __('messages.Proceed to Checkout') }} →</button>
+                </form>
             </div>
         @endif
     </div>

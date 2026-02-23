@@ -6,8 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order_item extends Model
 {
-    protected $fillable = ['product_id', 'user_id', 'order_id', 'qty', 'price', 'total'];
-    
+    protected $fillable = ['product_id', 'order_id', 'quantity', 'price'];
+
     public function user()
     {
         return $this->belongsTo(User::class);

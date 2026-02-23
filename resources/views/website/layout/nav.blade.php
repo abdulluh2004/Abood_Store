@@ -68,7 +68,7 @@
                 </ul>
             @else
                 <div class="btn-group">
-                    <button type="button" class="btn btn-secondary  dropdown-toggle" data-bs-toggle="dropdown"
+                    <button type="button" class="btn btn-outline-secondary   dropdown-toggle" data-bs-toggle="dropdown"
                         aria-expanded="false">
                         {{ Auth::user()->first_name }}
                     </button>

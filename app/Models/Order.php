@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    Protected $fillable = ['user_id' , 'total' , 'status'];
+    Protected $fillable = ['user_id' , 'total_amount' , 'status' , 'stripe_session_id'];
 
     public function user()
     {

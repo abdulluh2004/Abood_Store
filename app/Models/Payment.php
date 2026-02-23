@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Payment extends Model
 {
-    protected $fillable =['user_id' , 'order_id' , 'status' , 'transaction_no'];
+    protected $fillable =['order_id' , 'status' , 'amount' , 'stripe_payment_intent'];
 
     public function user()
     {

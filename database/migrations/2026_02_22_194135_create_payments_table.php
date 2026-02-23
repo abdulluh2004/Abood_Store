@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('order_id')->nullable()->constrained()->nullOnDelete();
-            $table->string('status')->default('processing');
-            $table->string('transaction_no');
+            $table->foreignId('order_id')->constrained()->cascadeOnDelete();
+            $table->string('stripe_payment_intent')->nullable();
+            $table->integer('amount');
+            $table->string('status'); 
             $table->timestamps();
         });
     }

@@ -13,9 +13,10 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
-            $table->double('total');
-            $table->string('status')->default('processing');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->integer('total_amount');
+            $table->string('status')->default('pending');
+            $table->string('stripe_session_id')->nullable();
             $table->timestamps();
         });
     }

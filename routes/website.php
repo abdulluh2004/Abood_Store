@@ -1,6 +1,8 @@
 <?php
 
 
+use App\Http\Controllers\Checkout\CheckoutController;
+use App\Http\Controllers\Checkout\WebhookController;
 use App\Http\Controllers\website\AddToCartController;
 use App\Http\Controllers\website\AddTowishlistController;
 use App\Http\Controllers\website\ContactController;
@@ -38,5 +40,11 @@ Route::group(
     function () {
         Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
         Route::post('/contact', [ContactController::class, 'send'])->name('contact.send');
+        // checkout
+        Route::post('/checkout', [CheckoutController::class, 'checkout'])->name('checkout');
+        Route::get('/success', [CheckoutController::class, 'success'])->name('success');
+        Route::get('/cancel', [CheckoutController::class, 'cancel'])->name('cancel');
     }
 );
+// webhook
+Route::post('/stripe/webhook', [WebhookController::class, 'handle']);
