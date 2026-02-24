@@ -21,6 +21,7 @@ class WebhookController extends Controller
 
         $event = Webhook::constructEvent($payload, $sig, $secret);
 
+
         if ($event->type === 'checkout.session.completed') {
 
             DB::beginTransaction();
@@ -67,6 +68,10 @@ class WebhookController extends Controller
                 DB::rollBack();
                 return response()->json(['error' => $e->getMessage()], 500);
             }
+        }
+
+        if ($event->type === 'checkout.session.expired') {
+            $order->update(['status' => 'canceled']);
         }
 
         return response()->json(['success']);

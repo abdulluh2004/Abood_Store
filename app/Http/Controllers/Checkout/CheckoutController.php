@@ -48,10 +48,28 @@ class CheckoutController extends Controller
                 ];
             }
 
-            $order = Order::create([
-                'user_id' => $user->id,
-                'total_amount' => $total,
-            ]);
+
+            $order = Order::where('user_id', $user->id)
+                ->where('status', 'pending')
+                ->first();
+
+            if (!$order) {
+                $order = Order::create([
+                    'user_id' => $user->id,
+                    'total_amount' => $total,
+                    'status' => 'pending'
+                ]);
+            } else {
+                $order->update([
+                    'total_amount' => $total
+                ]);
+            }
+
+
+            // $order = Order::create([
+            //     'user_id' => $user->id,
+            //     'total_amount' => $total,
+            // ]);
 
             Stripe::setApiKey(config('services.stripe.secret'));
             $session = Session::create([
@@ -72,7 +90,6 @@ class CheckoutController extends Controller
             DB::commit();
 
             return redirect($session->url);
-
         } catch (\Exception $e) {
 
             DB::rollBack();
@@ -88,6 +105,18 @@ class CheckoutController extends Controller
 
     public function cancel()
     {
+        $user = Auth::user();
+
+        $order = Order::where('user_id', $user->id)
+            ->where('status', 'pending')
+            ->first();
+
+        if ($order) {
+            $order->update([
+                'status' => 'canceled'
+            ]);
+        }
+
         return view('checkout.cancel');
     }
 }
