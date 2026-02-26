@@ -77,12 +77,11 @@
                             @if (Auth::user()->is_admin == 1)
                                 <li><a class="dropdown-item"
                                         href="{{ route('admin.dashboard') }}">{{ __('messages.Dashboard') }}</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
                             @endif
                         @endauth
-                        <li>
-                            <hr class="dropdown-divider">
-                        </li>
-
                         <li><a class="dropdown-item"
                                 href="{{ route('profile.edit') }}">{{ __('messages.Profile') }}</a></li>
                         <form method="POST" action="{{ route('logout') }}">

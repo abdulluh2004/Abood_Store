@@ -10,7 +10,7 @@ class CustomersController extends Controller
 {
     public function index()
     {
-        $customers = User::where('is_admin' , '0')->get();
+        $customers = User::withCount('orders')->where('is_admin' , '0')->get();
         return view('admin.customers.index' , compact('customers'));
     }
 

@@ -1,4 +1,7 @@
 @extends('website.index')
+@section('image')
+{{ asset('storage/' . setting('hero_image')) }}
+@endsection
 @section('content')
     <div class="container py-5">
         <div class="card shadow rounded-4 p-4" style="max-width: 850px; margin: auto;">
@@ -22,7 +25,7 @@
                     <h3 class="mb-4 fw-bold " style="font-size: 30px">{{ __('messages.Edit Your Profile!') }}</h3>
                     <form action="{{ route('profile.update') }}" method="post" enctype="multipart/form-data">
                         @csrf
-                        @method('patch')
+                        @method('PUT')
                         <div class="row">
                             {{-- first_name --}}
                             <div class="col-md-6 mb-4">

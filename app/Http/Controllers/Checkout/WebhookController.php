@@ -56,6 +56,7 @@ class WebhookController extends Controller
 
                 Payment::create([
                     'order_id' => $order->id,
+                    'user_id' => $order->user_id,
                     'stripe_payment_intent' => $session->payment_intent,
                     'amount' => $order->total_amount,
                     'status' => 'succeeded',

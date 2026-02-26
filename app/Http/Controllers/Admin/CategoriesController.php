@@ -83,10 +83,14 @@ class CategoriesController extends Controller
         try {
             $request->validated();
             $old_path = $category->image;
-            if ($old_path && Storage::disk('public')->exists($old_path)) {
-                Storage::disk('public')->delete($old_path);
+            if ($request->hasFile('image')) {
+                if ($old_path && Storage::disk('public')->exists($old_path)) {
+                    Storage::disk('public')->delete($old_path);
+                }
+                $image_path = $request->file('image')->store('categories', 'public');
+            }else{
+                $image_path = $old_path;
             }
-            $image_path = $request->file('image')->store('categories', 'public');
             $category->update([
                 'name' => ['ar' => $request->name_ar, 'en' => $request->name_en],
                 'slug' => $request->slug,

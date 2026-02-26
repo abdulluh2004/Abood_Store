@@ -28,31 +28,23 @@ class ProfileController extends Controller
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
         $user = $request->user();
-        $user->fill($request->validated());
+
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;
         }
-        $previous = $user->image;
+
+        $data = $request->validated();
+
         if ($request->hasFile('image')) {
-            $image = $request->file('image')->store('users', 'public');
-            $user->image = $image;
-        }
-        if (!$request->hasFile('image')) {
-            $user->image = '';
-            // $user->image = Auth::user()->image;
+            if ($user->image && Storage::disk('public')->exists($user->image)) {
+                Storage::disk('public')->delete($user->image);
+            }
+            $data['image'] = $request->file('image')->store('users', 'public');
         }
 
-        $request->user()->save();
-
+        $user->update($data);
         flash()->success(__('messages.profile-updated'));
         return redirect()->back();
-
-        if ($previous && $previous != $user->image) {
-            if (Storage::disk('public')->exists($previous)) {
-                Storage::disk('public')->delete($previous);
-                // Storage::deleteDirectory($previous);
-            }
-        }
     }
 
     /**

@@ -19,32 +19,36 @@
             <table class="table table-borderless shadow">
                 <tbody>
                     <tr>
-                        <th class="text-muted">{{ __('Email') }}</th>
+                        <th class="text-muted">{{ __('messages.email') }}</th>
                         <td>{{ $customer->email ?? '----' }}</td>
                     </tr>
                     <tr>
-                        <th class="text-muted">{{ __('phone_number') }}</th>
+                        <th class="text-muted">{{ __('messages.phone_number') }}</th>
                         <td>{{ $customer->phone_number ?? '----' }}</td>
                     </tr>
                     <tr>
-                        <th class="text-muted">{{ __('address1') }}</th>
+                        <th class="text-muted">{{ __('messages.address1') }}</th>
                         <td>{{ $customer->address1 ?? '----' }}</td>
                     </tr>
                     <tr>
-                        <th class="text-muted">{{ __('address2') }}</th>
+                        <th class="text-muted">{{ __('messages.address2') }}</th>
                         <td>{{ $customer->address2 ?? '----' }}</td>
                     </tr>
                     <tr>
-                        <th class="text-muted">{{ __('pincode') }}</th>
+                        <th class="text-muted">{{ __('messages.pincode') }}</th>
                         <td>{{ $customer->pincode ?? '----' }}</td>
                     </tr>
                     <tr>
-                        <th class="text-muted">{{ __('Country') }}</th>
+                        <th class="text-muted">{{ __('messages.country') }}</th>
                         <td>{{ $customer->country ?? '----' }}</td>
                     </tr>
                     <tr>
-                        <th class="text-muted">{{ __('City') }}</th>
+                        <th class="text-muted">{{ __('messages.city') }}</th>
                         <td>{{ $customer->city ?? '----' }}</td>
+                    </tr>
+                    <tr>
+                        <th class="text-muted">{{ __('messages.register_at') }}</th>
+                        <td>{{ $customer->created_at->format('d:M:Y')}}</td>
                     </tr>
                 </tbody>
             </table>

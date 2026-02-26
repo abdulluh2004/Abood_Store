@@ -92,10 +92,14 @@ class ProductsController extends Controller
         try {
             $request->validated();
             $old_path = $product->image;
-            if ($old_path && Storage::disk('public')->exists($old_path)) {
-                Storage::disk('public')->delete($old_path);
+            if ($request->hasFile('image')) {
+                if ($old_path && Storage::disk('public')->exists($old_path)) {
+                    Storage::disk('public')->delete($old_path);
+                }
+                $image_path = $request->file('image')->store('products', 'public');
+            } else {
+                $image_path = $old_path;
             }
-            $image_path = $request->file('image')->store('products', 'public');
 
             $product->update([
                 'name' => ['ar' => $request->name_ar, 'en' => $request->name_en],

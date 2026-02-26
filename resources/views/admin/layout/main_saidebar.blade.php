@@ -65,8 +65,8 @@
                         </a>
                     </li>
                     <li class="nav-item menu-open mt-2">
-                        <a href="#"
-                            class="nav-link">
+                        <a href="{{route('orders')}}"
+                            class="nav-link @if (request()->is('*/orders*') || request()->is('*/orders/{id}*')) active @endif">
                             <i class="nav-icon fas fa-fw fa-shopping-cart"></i>
                             <p>
                                 {{ __('messages.Orders') }}
@@ -74,8 +74,8 @@
                         </a>
                     </li>
                     <li class="nav-item menu-open mt-2">
-                        <a href="#"
-                            class="nav-link">
+                        <a href="{{route('payments')}}"
+                            class="nav-link @if (request()->is('*/payments*')) active @endif">
                             <i class="nav-icon fas fa-fw fa-wallet"></i>
                             <p>
                                 {{ __('messages.Payments') }}

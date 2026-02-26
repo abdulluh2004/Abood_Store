@@ -188,5 +188,15 @@ return [
     'message'=>'الرسالة',
     'Contact'=>'تواصل معنا',
     'your message send successfuly'=>'تم إرسال رسالتك بنجاح',
+    'Orders' => 'الطلبات',
+    'Order' => 'الطلب',
+    'Payments' => 'المدفوعات',
+    'customers' => 'العملاء',
+    'total_price' => 'السعر الكلي',
+    'product_name' => 'اسم المنتج',
+    'quantity' => 'الكمية',
+    'register_at' => 'سجل في',
+    'Order_items' => 'عناصر الطلب',
+    'order_count' => 'عدد الطلبات',
 
 ];

@@ -12,6 +12,7 @@
                     <th>{{ __('messages.name') }}</th>
                     <th>{{ __('messages.email') }}</th>
                     <th>{{ __('messages.phone_number') }}</th>
+                    <th>{{ __('messages.order_count') }}</th>
                     <th>{{ __('messages.actions') }}</th>
                 </tr>
             </thead>
@@ -22,14 +23,8 @@
                         <td>{{ $customer->first_name }} {{$customer->last_name}}</td>
                         <td>{{ $customer->email }}</td>
                         <td>{{ $customer->phone_number }}</td>
-                        <td class="">
-                            {{-- <form action="" method="POST"
-                                class="d-inline">
-                                @csrf
-                                @method('delete')
-                                <button type="submit" class="btn btn-danger"><i
-                                        class="fi fi-rr-trash mx-3"></i></button>
-                            </form> --}}
+                        <td>{{ $customer->orders_count }}</td>
+                        <td>
                             <a href="{{route('admin.getCustomer' , $customer->id)}}" class="btn btn-info"><i
                                     class="fi fi-sr-eye mx-3"></i></a>
                         </td>
