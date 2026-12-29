@@ -30,7 +30,7 @@ class AuthenticatedSessionController extends Controller
         if (Auth::user()->is_admin == 0) {
             return redirect()->intended(route('website.index', absolute: true));
         }else{
-            return redirect()->intended(route('admin.dashboard', absolute: true));
+            return redirect()->intended('/admin-panel');
         }
     }
 

@@ -76,7 +76,7 @@
                         @auth
                             @if (Auth::user()->is_admin == 1)
                                 <li><a class="dropdown-item"
-                                        href="{{ route('admin.dashboard') }}">{{ __('messages.Dashboard') }}</a></li>
+                                        href="{{ url('/admin-panel') }}">{{ __('messages.Dashboard') }}</a></li>
                                 <li>
                                     <hr class="dropdown-divider">
                                 </li>
