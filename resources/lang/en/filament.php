@@ -22,6 +22,25 @@ return [
     'pages' => [
         'manage_settings' => 'Manage Settings',
     ],
+    'dashboard' => [
+        'overview' => 'Store overview',
+        'latest_orders' => 'Latest orders',
+        'stats' => [
+            'products' => 'Products',
+            'categories' => 'Categories',
+            'customers' => 'Customers',
+            'orders' => 'Orders',
+            'pending_orders' => 'Pending orders',
+            'payments' => 'Payments',
+        ],
+        'columns' => [
+            'order' => 'Order',
+            'customer' => 'Customer',
+            'total' => 'Total',
+            'status' => 'Status',
+            'created_at' => 'Created at',
+        ],
+    ],
     'actions' => [
         'save' => 'Save',
     ],

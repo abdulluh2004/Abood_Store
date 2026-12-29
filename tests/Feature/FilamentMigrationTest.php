@@ -4,6 +4,8 @@ use App\Filament\Resources\Categories\CategoryResource;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Filament\Resources\Payments\PaymentResource;
 use App\Filament\Resources\Users\UserResource;
+use App\Filament\Widgets\LatestOrders;
+use App\Filament\Widgets\StoreOverview;
 use App\Models\Category;
 use App\Models\Order;
 use App\Models\Payment;
@@ -174,15 +176,100 @@ test('filament labels follow the active locale', function () {
 
     expect(CategoryResource::getNavigationLabel())->toBe('الأقسام')
         ->and(CategoryResource::getNavigationGroup())->toBe('الكتالوج')
-        ->and(__('filament.fields.name_ar'))->toBe('الاسم بالعربية');
+        ->and(__('filament.fields.name_ar'))->toBe('الاسم بالعربية')
+        ->and(__('filament.dashboard.latest_orders'))->toBe('أحدث الطلبات');
 
     app()->setLocale('en');
 
     expect(CategoryResource::getNavigationLabel())->toBe('Categories')
         ->and(CategoryResource::getNavigationGroup())->toBe('Catalog')
-        ->and(__('filament.fields.name_ar'))->toBe('Name (Arabic)');
+        ->and(__('filament.fields.name_ar'))->toBe('Name (Arabic)')
+        ->and(__('filament.dashboard.latest_orders'))->toBe('Latest orders');
 
     app()->setLocale($originalLocale);
+});
+
+test('Filament panel brand uses the configured site name', function () {
+    Setting::updateOrCreate(
+        ['key' => 'site_name'],
+        ['value' => 'Abood Store'],
+    );
+
+    expect(Filament::getPanel('admin')->getBrandName())->toBe('Abood Store');
+});
+
+test('dashboard shows store totals and the five most recent orders', function () {
+    $admin = User::forceCreate([
+        'first_name' => 'Admin',
+        'last_name' => 'User',
+        'email' => 'dashboard-admin@example.test',
+        'password' => 'password',
+        'is_admin' => 1,
+    ]);
+
+    $orders = [];
+
+    foreach (range(0, 5) as $index) {
+        $customer = User::forceCreate([
+            'first_name' => 'Customer',
+            'last_name' => (string) $index,
+            'email' => "dashboard-customer-{$index}@example.test",
+            'password' => 'password',
+            'is_admin' => 0,
+        ]);
+
+        $order = Order::create([
+            'user_id' => $customer->id,
+            'total_amount' => 100 + $index,
+            'status' => $index % 2 === 0 ? 'pending' : 'paid',
+        ]);
+        $order->forceFill([
+            'created_at' => now()->subMinutes(6 - $index),
+            'updated_at' => now()->subMinutes(6 - $index),
+        ])->save();
+
+        $orders[] = $order;
+    }
+
+    foreach (range(0, 1) as $index) {
+        $olderOrder = Order::create([
+            'user_id' => $orders[0]->user_id,
+            'total_amount' => 200 + $index,
+            'status' => 'paid',
+        ]);
+        $olderOrder->forceFill([
+            'created_at' => now()->subMinutes(20 + $index),
+            'updated_at' => now()->subMinutes(20 + $index),
+        ])->save();
+    }
+
+    Payment::create([
+        'order_id' => $orders[0]->id,
+        'user_id' => $orders[0]->user_id,
+        'amount' => $orders[0]->total_amount,
+        'status' => 'succeeded',
+    ]);
+
+    $this->actingAs($admin)
+        ->get('/admin-panel')
+        ->assertOk();
+
+    expect(Filament::getPanel('admin')->getWidgets())
+        ->toContain(StoreOverview::class, LatestOrders::class);
+
+    Livewire::test(StoreOverview::class)
+        ->assertSee(__('filament.dashboard.stats.customers'))
+        ->assertSee(__('filament.dashboard.stats.orders'))
+        ->assertSee(__('filament.dashboard.stats.pending_orders'))
+        ->assertSee(__('filament.dashboard.stats.payments'))
+        ->assertSee('6')
+        ->assertSee('8')
+        ->assertSee('3')
+        ->assertSee('1');
+
+    Livewire::test(LatestOrders::class)
+        ->assertSee('Customer 5')
+        ->assertDontSee('Customer 0');
 });
 
 test('category and product translations and category relationship are preserved', function () {

@@ -22,6 +22,25 @@ return [
     'pages' => [
         'manage_settings' => 'إدارة الإعدادات',
     ],
+    'dashboard' => [
+        'overview' => 'ملخص المتجر',
+        'latest_orders' => 'أحدث الطلبات',
+        'stats' => [
+            'products' => 'المنتجات',
+            'categories' => 'الأقسام',
+            'customers' => 'العملاء',
+            'orders' => 'إجمالي الطلبات',
+            'pending_orders' => 'الطلبات قيد الانتظار',
+            'payments' => 'المدفوعات',
+        ],
+        'columns' => [
+            'order' => 'الطلب',
+            'customer' => 'العميل',
+            'total' => 'الإجمالي',
+            'status' => 'الحالة',
+            'created_at' => 'تاريخ الإضافة',
+        ],
+    ],
     'actions' => [
         'save' => 'حفظ',
     ],
